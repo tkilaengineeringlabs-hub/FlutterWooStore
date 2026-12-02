@@ -375,3 +375,36 @@ Fase 07 completada. Fase 08 no iniciada.
 - Un único APK final solo se generará tras solicitud expresa del usuario; no se genera ningún APK ni se copia nada a Downloads en estas fases.
 
 Alcance de fases 08–10 cerrado; no se inician fases nuevas.
+
+
+## FASE 11 — Ampliación final del Home
+
+### Implementación
+
+- Se agregan, en el orden solicitado después de Productos destacados: Novedades, Más vendidos, Marcas destacadas y Centro de ayuda.
+- Novedades presenta dos tarjetas verticales al inicio, con distintivo «NUEVO»; reutiliza `CannalandProductCard` y la lista demo existente de `NewArrivalsBloc`.
+- Más vendidos muestra un carrusel horizontal de tarjetas reutilizadas desde `CannalandProductCard` y los productos demo de `BestSellersBloc`.
+- Marcas destacadas muestra marcas tipográficas ficticias en tarjetas oscuras con borde; cuatro caben aproximadamente en el ancho inicial y «Ver todas» desplaza el carrusel.
+- Centro de ayuda muestra las tres tarjetas informativas requeridas con iconos lineales verdes. Sus destinos son marcadores y no inician acciones reales.
+- Se añade `HomeSectionHeading` reutilizable. Header, buscador, carrusel, categorías, promociones, banners, destacados y navegación inferior no se rediseñan ni se duplican.
+
+### Archivos
+
+- `lib/features/home/presentation/screens/home_screen.dart` (integración de secciones y listas demo existentes).
+- `lib/features/home/presentation/widgets/home_section_heading.dart`.
+- `lib/features/home/presentation/widgets/home_new_arrivals_section.dart`.
+- `lib/features/home/presentation/widgets/home_best_sellers_section.dart`.
+- `lib/features/home/presentation/widgets/home_brands_section.dart`.
+- `lib/features/home/presentation/widgets/home_help_section.dart`.
+- `test/home_additional_sections_test.dart`.
+- `PROGRESS.md`.
+
+### Validación y pendientes
+
+- Análisis de los archivos del alcance: **No issues found**.
+- Prueba específica de las cuatro secciones en 360, 390 y 430 dp: **3 aprobadas**, sin excepciones de layout.
+- Sin APK, builds ni actualizaciones de dependencias.
+- Marcas y productos son ficticios. Soporte, seguimiento y preguntas frecuentes son informativos; no están conectados a servicios.
+- El runtime independiente de `dart format` falló por una aserción de CPU del entorno; el análisis y las pruebas de Flutter terminaron correctamente. No queda deuda funcional conocida en las secciones nuevas.
+
+Fase 11 implementada; respaldo pendiente de commit y publicación en `origin/main`.

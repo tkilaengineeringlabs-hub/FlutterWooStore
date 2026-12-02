@@ -6,6 +6,10 @@ import '../widgets/home_category_section.dart';
 import 'package:go_router/go_router.dart';
 import '../widgets/home_promotions_section.dart';
 import '../widgets/home_featured_products_section.dart';
+import '../widgets/home_new_arrivals_section.dart';
+import '../widgets/home_best_sellers_section.dart';
+import '../widgets/home_brands_section.dart';
+import '../widgets/home_help_section.dart';
 import '../bloc/best_sellers_bloc.dart';
 import '../bloc/new_arrivals_bloc.dart';
 import '../widgets/home_banner_carousel.dart';
@@ -138,6 +142,24 @@ class _HomeScreenState extends State<HomeScreen> {
                         semanticsLabel: 'Cargando destacados demo'));
               },
             ),
+            BlocBuilder<NewArrivalsBloc, NewArrivalsState>(
+              builder: (context, state) {
+                if (!AppConfig.demoMode || state is! NewArrivalsLoaded) {
+                  return const SizedBox.shrink();
+                }
+                return HomeNewArrivalsSection(products: state.products);
+              },
+            ),
+            BlocBuilder<BestSellersBloc, BestSellersState>(
+              builder: (context, state) {
+                if (!AppConfig.demoMode || state is! BestSellersLoaded) {
+                  return const SizedBox.shrink();
+                }
+                return HomeBestSellersSection(products: state.products);
+              },
+            ),
+            const HomeBrandsSection(),
+            const HomeHelpSection(),
             const SizedBox(height: 8),
           ],
         ),
