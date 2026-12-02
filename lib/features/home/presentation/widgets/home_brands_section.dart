@@ -12,12 +12,12 @@ class HomeBrandsSection extends StatefulWidget {
 
 class _HomeBrandsSectionState extends State<HomeBrandsSection> {
   static const _brands = [
-    ('VERDE VIVO', 'VV'),
-    ('NATIVA', 'N'),
-    ('CANNACRAFT', 'CC'),
-    ('BOTÁNICA', 'B'),
-    ('MONTE CLARO', 'MC'),
-    ('FLORA LAB', 'FL'),
+    ('Verde Vivo', Icons.eco_outlined, AppColors.primary),
+    ('Nativa', Icons.water_drop_outlined, AppColors.textPrimary),
+    ('CannaCraft', Icons.spa_outlined, AppColors.primary),
+    ('Botánica', Icons.local_florist_outlined, AppColors.textPrimary),
+    ('Monte Claro', Icons.park_outlined, AppColors.primary),
+    ('Flora Lab', Icons.filter_vintage_outlined, AppColors.textPrimary),
   ];
 
   final ScrollController _controller = ScrollController();
@@ -52,9 +52,9 @@ class _HomeBrandsSectionState extends State<HomeBrandsSection> {
           const SizedBox(height: 10),
           LayoutBuilder(builder: (context, constraints) {
             const gap = 8.0;
-            final width = (constraints.maxWidth - gap * 3) / 4;
+            final width = (constraints.maxWidth - gap * 4) / 5;
             return SizedBox(
-              height: 68,
+              height: 52,
               child: ListView.separated(
                 controller: _controller,
                 scrollDirection: Axis.horizontal,
@@ -62,44 +62,24 @@ class _HomeBrandsSectionState extends State<HomeBrandsSection> {
                 itemCount: _brands.length,
                 separatorBuilder: (_, __) => const SizedBox(width: gap),
                 itemBuilder: (context, index) {
-                  final (name, mark) = _brands[index];
+                  final (name, logo, color) = _brands[index];
                   return SizedBox(
                     width: width,
                     child: Semantics(
-                      label: 'Marca de demostración $name',
-                      child: ExcludeSemantics(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(mark,
-                                  style: const TextStyle(
-                                    color: AppColors.primary,
-                                    fontSize: 17,
-                                    height: 1,
-                                    fontWeight: FontWeight.w800,
-                                  )),
-                              const SizedBox(height: 4),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 3),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(name,
-                                      maxLines: 1,
-                                      style: const TextStyle(
-                                        color: AppColors.textPrimary,
-                                        fontSize: 8,
-                                        fontWeight: FontWeight.w600,
-                                      )),
-                                ),
-                              ),
-                            ],
+                      label: 'Logotipo ficticio de $name',
+                      image: true,
+                      child: Tooltip(
+                        message: name,
+                        child: ExcludeSemantics(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: AppColors.surface,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: Center(
+                              child: Icon(logo, color: color, size: 25),
+                            ),
                           ),
                         ),
                       ),

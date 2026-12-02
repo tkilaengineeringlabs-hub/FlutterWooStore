@@ -56,6 +56,10 @@ void main() {
       expect(find.text('Marcas destacadas'), findsOneWidget);
       expect(find.text('Centro de ayuda'), findsOneWidget);
       expect(find.text('NUEVO'), findsNWidgets(2));
+      expect(find.text('CC'), findsNothing);
+      expect(find.text('BOTÁNICA'), findsNothing);
+      expect(find.byTooltip('CannaCraft'), findsOneWidget);
+      expect(find.byIcon(Icons.spa_outlined), findsOneWidget);
       expect(find.text('Soporte'), findsOneWidget);
       expect(find.text('Seguimiento de pedidos'), findsOneWidget);
       expect(find.text('Preguntas frecuentes'), findsOneWidget);

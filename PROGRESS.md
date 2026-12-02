@@ -407,4 +407,12 @@ Alcance de fases 08–10 cerrado; no se inician fases nuevas.
 - Marcas y productos son ficticios. Soporte, seguimiento y preguntas frecuentes son informativos; no están conectados a servicios.
 - El runtime independiente de `dart format` falló por una aserción de CPU del entorno; el análisis y las pruebas de Flutter terminaron correctamente. No queda deuda funcional conocida en las secciones nuevas.
 
-Fase 11 implementada; respaldo pendiente de commit y publicación en `origin/main`.
+Fase 11 implementada y respaldada en `origin/main` (`ac79a1c`).
+
+### Ajuste visual — Marcas destacadas
+
+- Se reemplazaron los iniciales y nombres visibles por marcas gráficas ficticias basadas en iconos lineales; los nombres quedan solo en tooltip y semántica.
+- Se mantienen encabezado y enlace, y se conserva el carrusel oscuro con borde #414C42. La franja mide 52 dp y distribuye aproximadamente cinco elementos en pantalla.
+- Archivos: `home_brands_section.dart`, `home_additional_sections_test.dart` y este registro.
+- `flutter analyze --no-pub` en el widget y su prueba: **No issues found**. Prueba específica en 360/390/430 dp: **3 aprobadas**, sin nombres/iniciales visibles ni excepciones de layout; tooltip y logotipo presentes.
+- Sin APK, compilación ni actualización de dependencias.
