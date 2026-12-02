@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:ecommerce_app/features/products/domain/entities/product.dart';
@@ -9,6 +11,9 @@ class FlyToCartAnimation {
     required GlobalKey cartIconKey,
     required Product product,
     required VoidCallback onComplete,
+    Duration duration = const Duration(milliseconds: 500),
+    bool curvedPath = false,
+    bool centered = false,
   }) {
     final sourceBox = imageKey.currentContext?.findRenderObject() as RenderBox?;
     final cartBox =
@@ -19,15 +24,29 @@ class FlyToCartAnimation {
       return;
     }
 
-    final sourcePosition = sourceBox.localToGlobal(Offset.zero);
-    final cartPosition = cartBox.localToGlobal(Offset.zero);
+    var sourcePosition = sourceBox.localToGlobal(Offset.zero);
+    var cartPosition = cartBox.localToGlobal(Offset.zero);
+    if (centered) {
+      sourcePosition += Offset(
+        (sourceBox.size.width - 100) / 2,
+        (sourceBox.size.height - 100) / 2,
+      );
+      cartPosition += Offset(
+        (cartBox.size.width - 32) / 2,
+        (cartBox.size.height - 32) / 2,
+      );
+    }
 
     late final OverlayEntry overlayEntry;
     overlayEntry = OverlayEntry(
       builder: (context) => _AnimatedProductImage(
         sourcePosition: sourcePosition,
         cartPosition: cartPosition,
-        imageUrl: product.imageUrls.first,
+        imageUrl: product.imageUrls.isNotEmpty
+            ? product.imageUrls.first
+            : 'assets/images/headset.png',
+        duration: duration,
+        curvedPath: curvedPath,
         onComplete: () {
           overlayEntry.remove();
           onComplete();
@@ -44,12 +63,16 @@ class _AnimatedProductImage extends StatefulWidget {
   final Offset cartPosition;
   final String imageUrl;
   final VoidCallback onComplete;
+  final Duration duration;
+  final bool curvedPath;
 
   const _AnimatedProductImage({
     required this.sourcePosition,
     required this.cartPosition,
     required this.imageUrl,
     required this.onComplete,
+    required this.duration,
+    required this.curvedPath,
   });
 
   @override
@@ -68,7 +91,7 @@ class _AnimatedProductImageState extends State<_AnimatedProductImage>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 500),
+      duration: widget.duration,
     );
 
     _scaleAnimation = Tween<double>(begin: 1.0, end: 0.3).animate(
@@ -100,9 +123,29 @@ class _AnimatedProductImageState extends State<_AnimatedProductImage>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
+        var position = _positionAnimation.value;
+        if (widget.curvedPath) {
+          final progress = _controller.value;
+          final start = widget.sourcePosition;
+          final end = widget.cartPosition;
+          final control = Offset(
+            (start.dx + end.dx) / 2,
+            (start.dy + end.dy) / 2 -
+                math.min(100.0, (start.dy - end.dy).abs() * .18 + 48),
+          );
+          final remaining = 1 - progress;
+          position = Offset(
+            remaining * remaining * start.dx +
+                2 * remaining * progress * control.dx +
+                progress * progress * end.dx,
+            remaining * remaining * start.dy +
+                2 * remaining * progress * control.dy +
+                progress * progress * end.dy,
+          );
+        }
         return Positioned(
-          left: _positionAnimation.value.dx,
-          top: _positionAnimation.value.dy,
+          left: position.dx,
+          top: position.dy,
           child: Opacity(
             opacity: _opacityAnimation.value,
             child: Transform.scale(

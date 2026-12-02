@@ -416,3 +416,34 @@ Fase 11 implementada y respaldada en `origin/main` (`ac79a1c`).
 - Archivos: `home_brands_section.dart`, `home_additional_sections_test.dart` y este registro.
 - `flutter analyze --no-pub` en el widget y su prueba: **No issues found**. Prueba específica en 360/390/430 dp: **3 aprobadas**, sin nombres/iniciales visibles ni excepciones de layout; tooltip y logotipo presentes.
 - Sin APK, compilación ni actualización de dependencias.
+
+
+## FASE 12 — Ficha premium de producto
+
+### Implementación
+
+- Se reemplaza el diseño heredado de `product_details_screen.dart` por una ficha vertical oscura con encabezado fijo, marca centrada, regreso, compartir demo, favorito existente y contador/carrito existente.
+- Galería principal con gesto horizontal, miniaturas seleccionables, paginación accesible, insignia de descuento y vista ampliada con zoom. Las transiciones consideran movimiento reducido.
+- Información de categoría, nombre, resumen, valoración ficticia, precios, disponibilidad y cantidad; colores y variantes se derivan solo de atributos del producto recibido.
+- Se reutilizan `FavoriteButton`, `CartButton`, `AppColorSelector`, `AppProductAttributes` y `CannalandProductCard`.
+- CTA sticky aparece al quedar fuera del viewport el CTA inline; uno se oculta mientras el otro se presenta. Barra con precio, verde de marca y SafeArea.
+- La adición está limitada a `AppConfig.demoMode`: pulsación con escala, vuelo Bézier de 650 ms hacia el icono del carrito, reducción de miniatura, rebote del carrito, háptica, evento `AddCartItem` al completar y confirmación verde. Con movimiento reducido se omite el vuelo y se confirma directamente. No se llama ningún servicio comercial.
+- `FlyToCartAnimation` recibe opciones nuevas de duración, trayectoria y centrado; los valores predeterminados conservan el comportamiento de sus consumidores actuales.
+- Características basadas en atributos, pestañas animadas de descripción/especificaciones/reseñas ficticias y carrusel de productos relacionados de demostración con recurso local.
+
+### Archivos
+
+- `lib/features/products/presentation/screens/product_details_screen.dart`.
+- `lib/core/utils/fly_to_cart_animation.dart`.
+- `test/product_details_screen_test.dart`.
+- `PROGRESS.md`.
+
+### Validación y pendientes
+
+- `flutter analyze --no-pub` sobre los tres archivos Dart del alcance: **No issues found**.
+- `flutter test --no-pub test/product_details_screen_test.dart`: **1 prueba aprobada**, cubre 360/390/430 dp, galería ampliada y selección de imagen, pestañas, variaciones, transición CTA sticky/inline y adición local con cantidad demo. Sin desbordamientos.
+- `git diff --check`: aprobado.
+- No se generó APK, no se ejecutaron compilaciones y no se actualizaron dependencias.
+- `references/product_detail.png` no existe en el repositorio; se siguió la especificación textual y la paleta Cannaland existente. Compartir y reseñas son informativos/de demostración; los productos relacionados usan el placeholder local disponible.
+
+Fase 12 implementada; pendiente de respaldo en `origin/main`.
