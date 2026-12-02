@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
@@ -16,17 +15,17 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
-      fontFamily: GoogleFonts.inter().fontFamily,
-      scaffoldBackgroundColor: Colors.white,
+      fontFamily: 'Inter',
+      scaffoldBackgroundColor: AppColors.textPrimary,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.secondary,
         error: AppColors.error,
-        surface: Colors.white,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Colors.black,
-        onError: Colors.white,
+        surface: AppColors.textPrimary,
+        onPrimary: AppColors.background,
+        onSecondary: AppColors.background,
+        onSurface: AppColors.background,
+        onError: AppColors.textPrimary,
       ),
       // Text theme
       textTheme: TextTheme(
@@ -46,19 +45,19 @@ class AppTheme {
       // App bar theme
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.textPrimary,
         elevation: 0,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: AppColors.background),
         systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
+          statusBarColor: AppColors.transparent,
           statusBarIconBrightness: Brightness.dark,
-          systemNavigationBarColor: Colors.white,
+          systemNavigationBarColor: AppColors.textPrimary,
           systemNavigationBarIconBrightness: Brightness.dark,
         ),
       ),
       // Card theme
       cardTheme: const CardThemeData(
-        color: Colors.white,
+        color: AppColors.textPrimary,
         elevation: 1,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8.0)),
@@ -68,7 +67,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.background,
           textStyle: AppTypography.buttonLarge,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0),
@@ -99,9 +98,10 @@ class AppTheme {
       ),
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
-        fillColor: Colors.white,
+        fillColor: AppColors.textPrimary,
         filled: true,
-        hintStyle: AppTypography.bodyMedium.copyWith(),
+        hintStyle:
+            AppTypography.bodyMedium.copyWith(color: AppColors.textSecondary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
           borderSide: const BorderSide(color: AppColors.border),
@@ -128,12 +128,12 @@ class AppTheme {
       ),
       // Chip theme
       chipTheme: ChipThemeData(
-        backgroundColor: Colors.grey[200],
-        disabledColor: Colors.grey[300],
-        selectedColor: AppColors.primary.withOpacity(0.1),
+        backgroundColor: AppColors.imageBackground,
+        disabledColor: AppColors.lightDisabled,
+        selectedColor: AppColors.primary.withValues(alpha: 0.1),
         labelStyle: AppTypography.bodySmall,
         secondaryLabelStyle:
-            AppTypography.bodySmall.copyWith(color: Colors.white),
+            AppTypography.bodySmall.copyWith(color: AppColors.textPrimary),
         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
@@ -141,7 +141,7 @@ class AppTheme {
       ),
       // Bottom navigation bar theme
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.textPrimary,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textSecondary,
         selectedLabelStyle:
@@ -154,14 +154,14 @@ class AppTheme {
       // Floating action button theme
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.background,
         elevation: 4.0,
         highlightElevation: 8.0,
       ),
       // Snackbar theme
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: Color(0xFF323232),
-        contentTextStyle: TextStyle(color: Colors.white),
+        backgroundColor: AppColors.surface,
+        contentTextStyle: TextStyle(color: AppColors.textPrimary),
         actionTextColor: AppColors.secondary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -176,43 +176,71 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
+      fontFamily: 'Inter',
+      dividerColor: AppColors.border,
+      iconTheme: const IconThemeData(color: AppColors.iconPrimary),
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.background,
+      canvasColor: AppColors.background,
+      dialogTheme: const DialogThemeData(backgroundColor: AppColors.surface),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.surface,
+        modalBackgroundColor: AppColors.surface,
+        surfaceTintColor: AppColors.transparent,
+      ),
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
         secondary: AppColors.secondary,
         error: AppColors.error,
         surface: AppColors.surface,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Colors.white,
-        onError: Colors.black,
+        onPrimary: AppColors.background,
+        onSecondary: AppColors.background,
+        onSurface: AppColors.textPrimary,
+        onSurfaceVariant: AppColors.textSecondary,
+        outline: AppColors.border,
+        outlineVariant: AppColors.border,
+        surfaceContainerLowest: AppColors.background,
+        surfaceContainerLow: AppColors.surface,
+        surfaceContainer: AppColors.surface,
+        surfaceContainerHigh: AppColors.surface,
+        surfaceContainerHighest: AppColors.surface,
+        surfaceTint: AppColors.transparent,
+        onError: AppColors.background,
       ),
       // Text theme
       textTheme: TextTheme(
         headlineLarge:
-            AppTypography.headlineLarge.copyWith(color: Colors.white),
+            AppTypography.headlineLarge.copyWith(color: AppColors.textPrimary),
         headlineMedium:
-            AppTypography.headlineMedium.copyWith(color: Colors.white),
+            AppTypography.headlineMedium.copyWith(color: AppColors.textPrimary),
         headlineSmall:
-            AppTypography.headlineSmall.copyWith(color: Colors.white),
-        titleLarge: AppTypography.titleLarge.copyWith(color: Colors.white),
-        titleMedium: AppTypography.titleMedium.copyWith(color: Colors.white),
-        titleSmall: AppTypography.titleSmall.copyWith(color: Colors.white),
-        bodyLarge: AppTypography.bodyLarge.copyWith(color: Colors.white),
-        bodyMedium: AppTypography.bodyMedium.copyWith(color: Colors.white),
-        bodySmall: AppTypography.bodySmall.copyWith(color: Colors.white),
-        labelLarge: AppTypography.labelLarge.copyWith(color: Colors.white),
-        labelMedium: AppTypography.labelMedium.copyWith(color: Colors.white),
-        labelSmall: AppTypography.labelSmall.copyWith(color: Colors.white),
+            AppTypography.headlineSmall.copyWith(color: AppColors.textPrimary),
+        titleLarge:
+            AppTypography.titleLarge.copyWith(color: AppColors.textPrimary),
+        titleMedium:
+            AppTypography.titleMedium.copyWith(color: AppColors.textPrimary),
+        titleSmall:
+            AppTypography.titleSmall.copyWith(color: AppColors.textPrimary),
+        bodyLarge:
+            AppTypography.bodyLarge.copyWith(color: AppColors.textPrimary),
+        bodyMedium:
+            AppTypography.bodyMedium.copyWith(color: AppColors.textPrimary),
+        bodySmall:
+            AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
+        labelLarge:
+            AppTypography.labelLarge.copyWith(color: AppColors.textPrimary),
+        labelMedium:
+            AppTypography.labelMedium.copyWith(color: AppColors.textPrimary),
+        labelSmall:
+            AppTypography.labelSmall.copyWith(color: AppColors.textPrimary),
       ),
       // App bar theme
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.background,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.textPrimary,
         elevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
+          statusBarColor: AppColors.transparent,
           statusBarIconBrightness: Brightness.light,
           systemNavigationBarColor: AppColors.background,
           systemNavigationBarIconBrightness: Brightness.light,
@@ -231,7 +259,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.background,
           textStyle: AppTypography.buttonLarge,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0),
@@ -264,14 +292,15 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         fillColor: AppColors.surface,
         filled: true,
-        hintStyle: AppTypography.bodyMedium.copyWith(),
+        hintStyle:
+            AppTypography.bodyMedium.copyWith(color: AppColors.textSecondary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.0),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.0),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.0),
@@ -294,10 +323,11 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surface,
         //   disabledColor: AppColors.textDisabled,
-        selectedColor: AppColors.primary.withOpacity(0.3),
-        labelStyle: AppTypography.bodySmall.copyWith(color: Colors.white),
+        selectedColor: AppColors.primary.withValues(alpha: 0.3),
+        labelStyle:
+            AppTypography.bodySmall.copyWith(color: AppColors.textPrimary),
         secondaryLabelStyle:
-            AppTypography.bodySmall.copyWith(color: Colors.white),
+            AppTypography.bodySmall.copyWith(color: AppColors.textPrimary),
         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
@@ -306,7 +336,7 @@ class AppTheme {
       // Bottom navigation bar theme
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: AppColors.background,
-        selectedItemColor: Colors.white,
+        selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textSecondary,
         selectedLabelStyle:
             TextStyle(fontSize: 12.0, fontWeight: FontWeight.w500),
@@ -318,14 +348,14 @@ class AppTheme {
       // Floating action button theme
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.background,
         elevation: 4.0,
         highlightElevation: 8.0,
       ),
       // Snackbar theme
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: Color(0xFF323232),
-        contentTextStyle: TextStyle(color: Colors.white),
+        backgroundColor: AppColors.surface,
+        contentTextStyle: TextStyle(color: AppColors.textPrimary),
         actionTextColor: AppColors.primary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -342,7 +372,7 @@ class AppTheme {
           ),
         ),
         textStyle: WidgetStateProperty.all(
-          const TextStyle(color: Colors.white, fontSize: 16),
+          const TextStyle(color: AppColors.textPrimary, fontSize: 16),
         ),
       ),
     );

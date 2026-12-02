@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// App typography
 /// This class contains the text styles for the app
@@ -7,7 +6,7 @@ class AppTypography {
   // Private constructor to prevent instantiation
   AppTypography._();
 
-  static final TextStyle _base = GoogleFonts.poppins();
+  static const TextStyle _base = TextStyle(fontFamily: 'Inter');
 
   // Headline styles
   static final TextStyle headlineLarge = _base.copyWith(

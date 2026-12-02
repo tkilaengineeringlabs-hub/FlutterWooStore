@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../error/failures.dart';
+import '../config/app_config.dart';
 
 class NoInternetConnectionFailure extends Failure {
   const NoInternetConnectionFailure({String message = 'No internet connection'})
@@ -16,10 +17,11 @@ class ApiResponseHandler {
   }) async {
     try {
       // Check for internet connection before making the request
-      final connectivityResult = await Connectivity().checkConnectivity();
-      if (connectivityResult == ConnectivityResult.none) {
-        print('No internet connection');
-        return const Left(NoInternetConnectionFailure());
+      if (!AppConfig.demoMode) {
+        final connectivityResult = await Connectivity().checkConnectivity();
+        if (connectivityResult.contains(ConnectivityResult.none)) {
+          return const Left(NoInternetConnectionFailure());
+        }
       }
       print('Starting API request...');
       final response = await request();

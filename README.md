@@ -508,3 +508,27 @@ Stay updated with the latest changes:
 <div align="center">
   <sub>Built with ❤️ by the Flutter Ecommerce App team</sub>
 </div>
+
+
+## Offline Android demo
+
+The bundled `assets/config/demo_config.txt` enables `DEMO_MODE=true` with fictional values only. Dio uses
+`DemoAdapter` instead of a network transport. Catalog, categories, search, login,
+shipping, cash-on-delivery checkout and orders work locally. Any nonempty login
+accepted by the existing form uses the fictional demo account. Orders and profile
+changes last for the current process; cart and favorites use existing local storage.
+Payments are simulated and never charge. Images and the original Inter/Poppins
+fonts are bundled, with font licenses in `assets/fonts/`. The original MIT license is preserved; the Home now uses the Cannaland prototype UI.
+
+The Home prototype uses local demo content and never requires private credentials.
+See `PROGRESS.md` for completed phases and remaining prototype limitations.
+See `AGENTS.md` for validation rules. Do not generate APKs or run `flutter build`
+until the user explicitly requests the single final delivery after Home completion.
+
+Targeted checks (no dependency updates):
+
+```sh
+flutter analyze --no-pub <modified Dart files>
+flutter test --no-pub <specific test files>
+git diff --check
+```

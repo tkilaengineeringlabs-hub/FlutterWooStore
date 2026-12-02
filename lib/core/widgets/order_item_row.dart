@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_dimensions.dart';
 import '../utils/currency_formatter.dart';
@@ -33,7 +34,7 @@ class OrderItemRow extends StatelessWidget {
           if (imageUrl != null)
             ClipRRect(
               borderRadius: BorderRadius.circular(AppDimensions.borderRadiusS),
-              child: Image.network(
+              child: DemoImages.network(
                 imageUrl!,
                 width: AppDimensions.iconSizeL,
                 height: AppDimensions.iconSizeL,

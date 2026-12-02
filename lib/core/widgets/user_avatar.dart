@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 
 class UserAvatar extends StatelessWidget {
@@ -21,7 +22,7 @@ class UserAvatar extends StatelessWidget {
     return CircleAvatar(
       backgroundColor: backgroundColor ?? theme.colorScheme.surface,
       radius: size / 2,
-      backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl!) : null,
+      backgroundImage: avatarUrl != null ? DemoImages.provider(avatarUrl!) : null,
       child: avatarUrl == null
           ? Icon(
               Icons.person,

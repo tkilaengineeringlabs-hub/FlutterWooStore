@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'core/demo/demo_adapter.dart';
 import 'features/products/data/datasources/product_remote_data_source.dart';
 import 'core/network/dio_client.dart';
 import 'package:dio/dio.dart';
@@ -73,6 +74,10 @@ Future<void> initializeDependencies() async {
   // Dio setup with interceptors
   sl.registerLazySingleton(() {
     final dio = Dio();
+    if (AppConfig.demoMode) {
+      dio.httpClientAdapter = DemoAdapter();
+      return dio;
+    }
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

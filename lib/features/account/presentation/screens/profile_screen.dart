@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -444,7 +445,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   color: theme.colorScheme.surfaceContainerHighest,
                   image: user!.avatarUrl != null
                       ? DecorationImage(
-                          image: NetworkImage(user!.avatarUrl!),
+                          image: DemoImages.provider(user!.avatarUrl!),
                           fit: BoxFit.cover,
                         )
                       : null,

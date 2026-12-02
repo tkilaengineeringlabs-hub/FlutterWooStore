@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ecommerce_app/core/widgets/app_product_grid.dart';
 import 'package:ecommerce_app/core/widgets/bottom_navigation.dart';
-import 'package:ecommerce_app/features/products/presentation/bloc/product_bloc.dart';
 import 'package:ecommerce_app/features/cart/presentation/bloc/cart_bloc.dart';
-import '../../../../features/categories/presentation/widgets/category_list.dart';
+import '../widgets/home_category_section.dart';
 import 'package:go_router/go_router.dart';
-import '../widgets/best_sellers_list.dart';
-import '../widgets/new_arrivals_list.dart';
-import '../widgets/trending_now_list.dart';
+import '../widgets/home_promotions_section.dart';
+import '../widgets/home_featured_products_section.dart';
 import '../bloc/best_sellers_bloc.dart';
 import '../bloc/new_arrivals_bloc.dart';
-import '../bloc/trending_now_bloc.dart';
-import '../widgets/hero_section.dart';
+import '../widgets/home_banner_carousel.dart';
 import '../../../../features/categories/presentation/bloc/category_bloc.dart';
-import 'package:ecommerce_app/core/theme/app_assets.dart';
-import '../widgets/promotion_banner.dart';
+import '../widgets/home_secondary_banners.dart';
+import '../widgets/home_header.dart';
+import '../widgets/home_search_bar.dart';
+import '../../../../core/config/app_config.dart';
+import '../widgets/app_drawer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -32,12 +31,31 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _bottomNavigation = BottomNavigation();
     context.read<CartBloc>().add(LoadCart());
-    context.read<ProductBloc>().add(const LoadProducts());
+    if (AppConfig.demoMode &&
+        context.read<BestSellersBloc>().state is BestSellersInitial) {
+      context.read<BestSellersBloc>().add(LoadBestSellers());
+    }
+    if (AppConfig.demoMode &&
+        context.read<NewArrivalsBloc>().state is NewArrivalsInitial) {
+      context.read<NewArrivalsBloc>().add(LoadNewArrivals());
+    }
+    if (AppConfig.demoMode &&
+        context.read<CategoryBloc>().state is CategoryInitial) {
+      context.read<CategoryBloc>().add(LoadCategories());
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const AppDrawer(),
+      appBar: HomeHeader(
+        onBagPressed: () => context.push('/cart'),
+        onNotificationsPressed: () =>
+            ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No tienes notificaciones nuevas.')),
+        ),
+      ),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -45,111 +63,86 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Hero Section
-            HeroSection(
-              title: 'HEADSETS',
-              subtitle: 'WIRED | WIRELESS',
-              buttonText: 'SHOP NOW',
-              imagePath: 'assets/images/headset.png',
-              onButtonPressed: () => context.push('/products'),
-              onSearchTap: () => context.push('/search'),
-              onFilterTap: () => context.push('/search'),
+            HomeSearchBar(
+              onSearchTap:
+                  AppConfig.demoMode ? () => context.push('/search') : null,
             ),
-            // Main Content
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-              child: Column(
-                children: [
-                  // Categories
-                  BlocBuilder<CategoryBloc, CategoryState>(
-                    builder: (context, state) {
-                      if (state is CategoryInitial) {
-                        context.read<CategoryBloc>().add(LoadCategories());
-                        return const SizedBox.shrink();
-                      }
-                      return const CategoryList();
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  // Best Sellers
-                  BlocBuilder<BestSellersBloc, BestSellersState>(
-                    builder: (context, state) {
-                      if (state is BestSellersInitial) {
-                        context.read<BestSellersBloc>().add(LoadBestSellers());
-                        return const SizedBox.shrink();
-                      }
-                      return BestSellersList(
-                          cartIconKey: _bottomNavigation.cartIconKey);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  // New Arrivals
-                  BlocBuilder<NewArrivalsBloc, NewArrivalsState>(
-                    builder: (context, state) {
-                      if (state is NewArrivalsInitial) {
-                        context.read<NewArrivalsBloc>().add(LoadNewArrivals());
-                        return const SizedBox.shrink();
-                      }
-                      return NewArrivalsList(
-                          cartIconKey: _bottomNavigation.cartIconKey);
-                    },
-                  ),
-                  // Promotion Banner
-                  if (AppAssets.homeBanner.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    PromotionBanner.image(
-                      imagePath: AppAssets.homeBanner,
-                      onTap: () {},
-                    ),
-                  ],
-                  const SizedBox(height: 16),
-                  // Trending Now
-                  BlocBuilder<TrendingNowBloc, TrendingNowState>(
-                    builder: (context, state) {
-                      if (state is TrendingNowInitial) {
-                        context.read<TrendingNowBloc>().add(LoadTrendingNow());
-                        return const SizedBox.shrink();
-                      }
-                      return TrendingNowList(
-                          cartIconKey: _bottomNavigation.cartIconKey);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  // Main Product Grid
-                  BlocBuilder<ProductBloc, ProductState>(
-                    builder: (context, state) {
-                      if (state is ProductLoading) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      if (state is ProductError) {
-                        return Center(child: Text(state.message));
-                      }
-                      if (state is ProductLoaded) {
-                        return AppProductGrid(
-                          products: state.products,
-                          isLoading: false,
-                          cartIconKey: _bottomNavigation.cartIconKey,
-                        );
-                      }
-                      return const SizedBox.shrink();
-                    },
-                  ),
-                  const SizedBox(height: 80),
-                ],
-              ),
+            const HomeBannerCarousel(),
+            BlocBuilder<CategoryBloc, CategoryState>(
+              builder: (context, state) {
+                final loaded = state is CategoriesLoaded ? state : null;
+                return HomeCategorySection(
+                  categories: AppConfig.demoMode
+                      ? loaded?.categories ?? const []
+                      : const [],
+                  selectedCategory: loaded?.selectedCategory,
+                  onSelected: AppConfig.demoMode && loaded != null
+                      ? (category) => context
+                          .read<CategoryBloc>()
+                          .add(SelectCategory(category))
+                      : null,
+                  onViewAll: AppConfig.demoMode
+                      ? () => context.push('/categories/all')
+                      : null,
+                );
+              },
             ),
+            BlocBuilder<BestSellersBloc, BestSellersState>(
+              builder: (context, state) {
+                if (!AppConfig.demoMode) return const SizedBox.shrink();
+                if (state is BestSellersLoaded) {
+                  return HomePromotionsSection(products: state.products);
+                }
+                if (state is BestSellersError) {
+                  return Padding(
+                    padding: const EdgeInsets.all(13),
+                    child: Column(children: [
+                      const Text('No se pudieron cargar las promociones demo.'),
+                      TextButton(
+                          onPressed: () => context
+                              .read<BestSellersBloc>()
+                              .add(LoadBestSellers()),
+                          child: const Text('Reintentar')),
+                    ]),
+                  );
+                }
+                return const Padding(
+                    padding: EdgeInsets.all(13),
+                    child: LinearProgressIndicator(
+                        semanticsLabel: 'Cargando promociones demo'));
+              },
+            ),
+            const HomeSecondaryBanners(),
+            BlocBuilder<NewArrivalsBloc, NewArrivalsState>(
+              builder: (context, state) {
+                if (!AppConfig.demoMode) return const SizedBox.shrink();
+                if (state is NewArrivalsLoaded) {
+                  return HomeFeaturedProductsSection(products: state.products);
+                }
+                if (state is NewArrivalsError) {
+                  return Padding(
+                    padding: const EdgeInsets.all(13),
+                    child: Column(children: [
+                      const Text('No se pudieron cargar los destacados demo.'),
+                      TextButton(
+                          onPressed: () => context
+                              .read<NewArrivalsBloc>()
+                              .add(LoadNewArrivals()),
+                          child: const Text('Reintentar')),
+                    ]),
+                  );
+                }
+                return const Padding(
+                    padding: EdgeInsets.all(13),
+                    child: LinearProgressIndicator(
+                        semanticsLabel: 'Cargando destacados demo'));
+              },
+            ),
+            const SizedBox(height: 8),
           ],
         ),
       ),
       bottomNavigationBar: _bottomNavigation,
     );
-  }
-
-  String _getInitials(String firstName, String lastName) {
-    return firstName.isNotEmpty && lastName.isNotEmpty
-        ? '${firstName[0]}${lastName[0]}'
-        : firstName.isNotEmpty
-            ? firstName[0]
-            : '?';
   }
 }

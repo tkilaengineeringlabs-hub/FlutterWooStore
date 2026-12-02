@@ -86,7 +86,7 @@ void main() async {
           BlocProvider(create: (context) => sl<FavoriteBloc>()),
           BlocProvider(create: (context) => sl<AuthBloc>()),
           BlocProvider(create: (context) => sl<SearchBloc>()),
-          BlocProvider(create: (_) => ThemeCubit()..toggleTheme(true)),
+          BlocProvider(create: (_) => ThemeCubit()),
           BlocProvider<ProfileBloc>(create: (_) => sl<ProfileBloc>()),
           BlocProvider(create: (context) => sl<ShippingAddressBloc>()),
           BlocProvider(create: (context) => sl<BillingAddressBloc>()),
@@ -121,7 +121,7 @@ class MyApp extends StatelessWidget {
       builder: (context, themeMode) {
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          title: 'E-Commerce App',
+          title: 'CANNALAND APP 2.0',
           theme: AppTheme.lightTheme.copyWith(
             extensions: [AppThemeExtension.light],
           ),

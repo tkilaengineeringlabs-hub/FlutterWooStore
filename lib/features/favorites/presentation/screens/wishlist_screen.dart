@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -142,7 +143,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.network(
+                child: DemoImages.network(
                   item.imageUrl,
                   width: 54,
                   height: 54,

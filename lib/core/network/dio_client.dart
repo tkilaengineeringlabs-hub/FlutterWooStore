@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../demo/demo_adapter.dart';
 import '../config/app_config.dart';
 import 'interceptors/auth_interceptor.dart';
 
@@ -17,6 +18,10 @@ class DioClient {
             return status! < 500;
           },
         )) {
+    if (AppConfig.demoMode) {
+      dio.httpClientAdapter = DemoAdapter();
+      return;
+    }
     dio.interceptors.add(
       AuthInterceptor(
         consumerKey: AppConfig.consumerKey,

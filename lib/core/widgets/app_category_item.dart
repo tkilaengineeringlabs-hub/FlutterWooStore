@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_theme_extension.dart';
@@ -49,7 +50,7 @@ class AppCategoryItem extends StatelessWidget {
               ),
               child: ClipOval(
                 child: imageUrl != null
-                    ? Image.network(
+                    ? DemoImages.network(
                         imageUrl!,
                         width: size,
                         height: size,

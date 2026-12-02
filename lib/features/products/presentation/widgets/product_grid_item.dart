@@ -1,5 +1,5 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../../domain/entities/product.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -30,7 +30,7 @@ class ProductGridItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: CachedNetworkImage(
+            child: DemoImages.cached(
               imageUrl:
                   product.imageUrls.isNotEmpty ? product.imageUrls.first : '',
               fit: BoxFit.cover,

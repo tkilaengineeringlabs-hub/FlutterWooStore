@@ -1,6 +1,8 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AppConfig {
+  static bool get demoMode => dotenv.env['DEMO_MODE'] == 'true';
+
   // API Configuration
   static String get baseUrl {
     final url = dotenv.env['BASE_URL'];
@@ -102,8 +104,9 @@ class AppConfig {
   }
 
   // Initialize environment variables
-  static Future<void> initialize() async {
-    await dotenv.load(fileName: '.env');
+  static Future<void> initialize(
+      {String fileName = 'assets/config/demo_config.txt'}) async {
+    await dotenv.load(fileName: fileName);
   }
 
   // Validate all required environment variables

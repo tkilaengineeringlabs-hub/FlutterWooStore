@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:ecommerce_app/features/products/domain/entities/product.dart';
 
@@ -106,7 +107,7 @@ class _AnimatedProductImageState extends State<_AnimatedProductImage>
             opacity: _opacityAnimation.value,
             child: Transform.scale(
               scale: _scaleAnimation.value,
-              child: Image.network(
+              child: DemoImages.network(
                 widget.imageUrl,
                 width: 100,
                 height: 100,

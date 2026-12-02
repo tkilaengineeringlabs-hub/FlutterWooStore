@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'dart:math' as math;
 import 'dart:math' show Random;
 import 'package:flutter/material.dart';
@@ -205,7 +206,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
 
   Future<void> _preloadImages() async {
     for (final url in widget.product.imageUrls) {
-      await precacheImage(NetworkImage(url), context);
+      await precacheImage(DemoImages.provider(url), context);
     }
     if (mounted) {
       setState(() {
@@ -309,7 +310,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
                   ),
                   child: ClipOval(
                     child: widget.product.imageUrls.isNotEmpty
-                        ? Image.network(
+                        ? DemoImages.network(
                             widget.product.imageUrls[_currentImageIndex],
                             fit: BoxFit.cover,
                           )
@@ -513,7 +514,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
                                           });
                                         },
                                         itemBuilder: (context, index) {
-                                          return Image.network(
+                                          return DemoImages.network(
                                             widget.product.imageUrls.isNotEmpty
                                                 ? widget
                                                     .product.imageUrls[index]
@@ -622,7 +623,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
                                                 child: ClipRRect(
                                                   borderRadius:
                                                       BorderRadius.circular(12),
-                                                  child: Image.network(
+                                                  child: DemoImages.network(
                                                     widget.product
                                                         .imageUrls[index],
                                                     fit: BoxFit.contain,

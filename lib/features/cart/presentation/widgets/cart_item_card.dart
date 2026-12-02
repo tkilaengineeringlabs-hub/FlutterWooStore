@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_dimensions.dart';
@@ -27,7 +28,7 @@ class CartItemCard extends StatelessWidget {
             // Product Image
             ClipRRect(
               borderRadius: BorderRadius.circular(AppDimensions.borderRadiusS),
-              child: Image.network(
+              child: DemoImages.network(
                 item.imageUrl,
                 width: AppDimensions.iconSizeXXL,
                 height: AppDimensions.iconSizeXXL,

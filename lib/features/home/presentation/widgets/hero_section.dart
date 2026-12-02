@@ -3,6 +3,7 @@ import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/core/widgets/app_search_bar.dart';
 
 class HeroSection extends StatelessWidget {
+  final bool showSearchBar;
   final String title;
   final String subtitle;
   final String buttonText;
@@ -13,6 +14,7 @@ class HeroSection extends StatelessWidget {
 
   const HeroSection({
     super.key,
+    this.showSearchBar = true,
     required this.title,
     required this.subtitle,
     required this.buttonText,
@@ -52,7 +54,7 @@ class HeroSection extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.secondary.withOpacity(0.13),
+                  color: AppColors.secondary.withValues(alpha: 0.13),
                   blurRadius: 90,
                   spreadRadius: 50,
                 ),
@@ -73,17 +75,18 @@ class HeroSection extends StatelessWidget {
             ),
           ),
         ),
-        // Search bar and filter button
-        Positioned(
-          top: 40,
-          left: 10,
-          right: 10,
-          child: AppHeaderSearchBar(
-            hintText: 'Search products...',
-            onSearchTap: onSearchTap,
-            onFilterTap: onFilterTap,
+        // Home supplies a separate branded search row.
+        if (showSearchBar)
+          Positioned(
+            top: 40,
+            left: 10,
+            right: 10,
+            child: AppHeaderSearchBar(
+              hintText: 'Search products...',
+              onSearchTap: onSearchTap,
+              onFilterTap: onFilterTap,
+            ),
           ),
-        ),
         // Headline, subtitle, and button
         Positioned(
           left: 32,

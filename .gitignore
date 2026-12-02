@@ -158,3 +158,13 @@ jspm_packages/
 
 # TernJS port file
 .tern-port
+
+# Cannaland backup: never version local environments or application artifacts
+.env*
+*.env
+*.apk
+*.aab
+*.jks
+**/key.properties
+**/local.properties
+**/.gradle/

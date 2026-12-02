@@ -1,5 +1,5 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
@@ -83,7 +83,7 @@ class _AppImageGalleryState extends State<AppImageGallery> {
                         },
                         itemCount: widget.imageUrls.length,
                         itemBuilder: (context, index) {
-                          return CachedNetworkImage(
+                          return DemoImages.cached(
                             imageUrl: widget.imageUrls[index],
                             fit: BoxFit.cover,
                             placeholder: (context, url) => Shimmer.fromColors(
@@ -139,7 +139,7 @@ class _AppImageGalleryState extends State<AppImageGallery> {
                     child: ClipRRect(
                       borderRadius:
                           BorderRadius.circular(AppDimensions.borderRadiusS),
-                      child: CachedNetworkImage(
+                      child: DemoImages.cached(
                         imageUrl: widget.imageUrls[index],
                         fit: BoxFit.cover,
                         placeholder: (context, url) => Shimmer.fromColors(

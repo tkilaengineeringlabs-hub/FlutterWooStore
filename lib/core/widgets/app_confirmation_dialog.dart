@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
@@ -119,7 +120,7 @@ class _CartItemPreview extends StatelessWidget {
               width: 60,
               height: 60,
               color: theme.colorScheme.surface,
-              child: Image.network(
+              child: DemoImages.network(
                 item.imageUrl,
                 width: 60,
                 height: 60,

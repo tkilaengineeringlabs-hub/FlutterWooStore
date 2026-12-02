@@ -32,7 +32,6 @@ import 'package:get_it/get_it.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/categories/presentation/bloc/category_product_bloc.dart';
-import 'package:provider/provider.dart';
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:ecommerce_app/features/categories/presentation/screens/category_all_screen.dart';
 
@@ -46,7 +45,7 @@ Future<String?> checkFirstLaunch() async {
     }
     return null;
   } catch (e) {
-    print('Error checking first launch: $e');
+    // Keep navigation usable when first-launch preferences are unavailable.
     return null;
   }
 }
@@ -62,27 +61,13 @@ final router = GoRouter(
       builder: (context, state, child) {
         final location = state.uri.path;
 
-        // Only show bottom nav on these 5 specific pages
-        final showBottomNav = location == '/home' ||
-            location == '/products' ||
-            location == '/cart' ||
+        // Home, products and cart already own a fixed bottom bar.
+        final needsShellNavigation = location == '/categories/all' ||
             location == '/wishlist' ||
             location == '/profile';
-
         return Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Stack(
-            children: [
-              child,
-              if (showBottomNav)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Center(child: BottomNavigation()),
-                ),
-            ],
-          ),
+          body: child,
+          bottomNavigationBar: needsShellNavigation ? BottomNavigation() : null,
         );
       },
       routes: [
@@ -109,7 +94,8 @@ final router = GoRouter(
         ),
         GoRoute(
           path: '/cart',
-          builder: (context, state) => Provider<AuthLocalDataSource>.value(
+          builder: (context, state) =>
+              RepositoryProvider<AuthLocalDataSource>.value(
             value: GetIt.I<AuthLocalDataSource>(),
             child: const CartScreen(),
           ),

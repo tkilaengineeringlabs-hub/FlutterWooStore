@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -79,7 +80,7 @@ class CategoryAllScreen extends StatelessWidget {
                                 category.imageUrl!.isNotEmpty)
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
+                                child: DemoImages.network(
                                   category.imageUrl!,
                                   height: 60,
                                   width: 60,

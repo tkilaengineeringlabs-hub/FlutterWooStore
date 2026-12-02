@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/demo/demo_images.dart';
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -89,7 +90,7 @@ class ProductCard extends StatelessWidget {
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
-                                Image.network(
+                                DemoImages.network(
                                   product.imageUrls.isNotEmpty
                                       ? product.imageUrls.first
                                       : 'https://placehold.co/600x400/png',

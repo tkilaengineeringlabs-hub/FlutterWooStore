@@ -16,6 +16,13 @@ class PayHereService {
     required BillingInfo billingInfo,
     required ShippingInfo shippingInfo,
   }) async {
+    if (AppConfig.demoMode) {
+      return PaymentResponse(
+          status: 'SUCCESS',
+          message: 'Demo payment (no charge)',
+          transactionId: 'DEMO-$orderId',
+          orderId: orderId);
+    }
     try {
       Map paymentObject = {
         "sandbox": AppConfig.payHereIsSandbox,
