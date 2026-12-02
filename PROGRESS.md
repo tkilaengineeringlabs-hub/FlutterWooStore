@@ -446,4 +446,4 @@ Fase 11 implementada y respaldada en `origin/main` (`ac79a1c`).
 - No se generó APK, no se ejecutaron compilaciones y no se actualizaron dependencias.
 - `references/product_detail.png` no existe en el repositorio; se siguió la especificación textual y la paleta Cannaland existente. Compartir y reseñas son informativos/de demostración; los productos relacionados usan el placeholder local disponible.
 
-Fase 12 implementada; pendiente de respaldo en `origin/main`.
+Fase 12 publicada en `origin/main` mediante `53a3ab24c989aa809680b75b10d8e6c91932d1dc`.
